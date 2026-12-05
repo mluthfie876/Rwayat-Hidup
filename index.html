@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riwayat Hidup – Nama Anda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080c1a; --surface:rgba(255,255,255,.045); --line:rgba(255,255,255,.1);
+  --ink:#eef0ff; --muted:#9aa3c7; --iris:#8b7bff; --mint:#2ee6c5; --glow:rgba(139,123,255,.22);
+  --blob1:#4b3bd6; --blob2:#0e9f8e;
+  --display:"Unbounded","Trebuchet MS",system-ui,sans-serif;
+  --body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f2f3fb; --surface:rgba(255,255,255,.8); --line:rgba(20,22,60,.1);
+  --ink:#12153a; --muted:#5a6086; --iris:#5b46f0; --mint:#0a9d86; --glow:rgba(91,70,240,.14);
+  --blob1:#b9b0ff; --blob2:#9be9dc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+
+/* Latar: dua bola cahaya yang bergerak pelan */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(110px);opacity:.38}
+.bg i:nth-child(1){background:var(--blob1);top:-20vmax;left:-15vmax;animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(2){background:var(--blob2);bottom:-25vmax;right:-15vmax;animation:drift 28s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--iris),var(--mint));z-index:60}
+
+/* Navigasi */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;align-items:center;padding:6px;border-radius:99px;border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);max-width:calc(100vw - 20px)}
+nav a,nav button{font:600 .85rem var(--body);text-decoration:none;color:var(--muted);padding:8px 14px;border-radius:99px;border:0;background:none;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s}
+nav a:hover,nav button:hover{color:var(--ink);background:var(--glow)}
+nav .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+@media (max-width:640px){nav a:not(.keep){display:none}}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:48px;padding:120px 20px 70px}
+.hero-text{display:flex;flex-direction:column;gap:28px}
+.portrait{position:relative;isolation:isolate;aspect-ratio:4/5;border-radius:999px 999px 30px 30px;margin:0}
+.portrait::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:inherit;border:2px solid var(--iris);opacity:.7;z-index:-1}
+.portrait img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.slot{width:100%;height:100%;border-radius:inherit;border:2px dashed var(--line);background:var(--surface);color:var(--muted);cursor:pointer;display:grid;place-content:center;gap:10px;text-align:center;padding:30px;font:600 .95rem var(--body);transition:border-color .2s,color .2s}
+.slot:hover{border-color:var(--mint);color:var(--ink)}
+.slot b{font:500 2.6rem var(--display);color:var(--iris);line-height:1}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:34px;padding-top:100px}.portrait{order:-1;width:min(240px,70%)}}
+.status{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;font-size:.88rem;font-weight:600;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font:800 clamp(2.4rem,7.5vw,5.6rem)/1 var(--display);letter-spacing:-.04em}
+h1 .w{display:inline-block;white-space:nowrap;margin-right:.22em}
+h1 .l{display:inline-block;transform:translateY(110%);opacity:0;animation:rise .8s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*45ms + 150ms);transition:color .2s,transform .25s}
+h1 .l:hover{color:var(--iris);transform:translateY(-8px) !important}
+.mask{overflow:hidden;padding-bottom:.1em}
+@keyframes rise{to{transform:none;opacity:1}}
+.role{font:600 clamp(1.1rem,3vw,1.7rem) var(--display);color:var(--muted);min-height:1.5em}
+.role b{color:var(--mint);font-weight:700}
+.role::after{content:"";display:inline-block;width:3px;height:1em;background:var(--mint);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:56ch;color:var(--muted);font-size:1.1rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:700 .95rem var(--body);padding:14px 24px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.main{background:linear-gradient(120deg,var(--iris),#a58bff);border-color:transparent;color:#fff;box-shadow:0 10px 30px -8px var(--iris)}
+
+/* Pita alat */
+.band{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--surface)}
+.track{display:flex;gap:46px;width:max-content;animation:run 32s linear infinite}
+.track span{font:700 1.15rem var(--display);color:var(--muted);white-space:nowrap}
+.track span::before{content:"✦";color:var(--iris);margin-right:46px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:70px 0}
+.card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:30px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(440px circle at var(--mx,50%) var(--my,-60%),var(--glow),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}.s4{grid-column:span 4}.s12{grid-column:span 12}
+@media (max-width:900px){.s5,.s7,.s8,.s4{grid-column:span 12}}
+h2{font:700 1.2rem var(--display);letter-spacing:-.02em;margin-bottom:22px}
+
+.about p{font-size:1.15rem;line-height:1.7}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.stat strong{display:block;font:800 clamp(2rem,5vw,3rem)/1 var(--display);letter-spacing:-.03em;background:linear-gradient(120deg,var(--iris),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* Pengalaman: akordeon */
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:0}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary h3{font:700 1.05rem var(--display);letter-spacing:-.02em}
+summary small{grid-column:1;color:var(--muted);font-size:.9rem}
+summary::after{content:"+";grid-column:2;grid-row:1/3;font:500 1.6rem var(--display);color:var(--iris);width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details ul{padding:0 0 18px 20px;display:grid;gap:6px;color:var(--muted)}
+details li::marker{color:var(--mint)}
+
+/* Cincin keahlian */
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ring{text-align:center}
+.ring svg{width:92px;height:92px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .bgc{stroke:var(--line)}
+.ring .fg{stroke:url(#grad);stroke-dasharray:226;stroke-dashoffset:226;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.ring p{font-weight:700;font-size:.9rem;margin-top:6px}
+.ring em{font-style:normal;color:var(--muted);font-size:.8rem}
+
+/* Proyek */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{font:600 .85rem var(--body);padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.project{border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start;transition:transform .25s,border-color .25s}
+.project:hover{transform:translateY(-5px);border-color:var(--iris)}
+.project h3{font:700 1.02rem var(--display);letter-spacing:-.02em}
+.project p{color:var(--muted);font-size:.92rem}
+.tag{justify-self:start;font-size:.78rem;font-weight:700;color:var(--mint);border:1px solid var(--mint);border-radius:99px;padding:2px 10px}
+.project[hidden]{display:none}
+
+/* Gambar proyek */
+.project img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:6px;display:block}
+
+/* Galeri */
+.galeri{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;grid-auto-flow:dense;gap:14px}
+.shot{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:var(--surface);padding:0;cursor:zoom-in;color:var(--ink)}
+.shot:nth-child(1){grid-column:span 2;grid-row:span 2}
+.shot:nth-child(4){grid-row:span 2}
+.shot:nth-child(6){grid-column:span 2}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.shot:hover img,.shot:focus-visible img{transform:scale(1.07)}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;font-weight:600;font-size:.9rem;text-align:left;color:#fff;background:linear-gradient(transparent,rgba(5,8,20,.8));opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.shot:hover span,.shot:focus-visible span{opacity:1;transform:none}
+.shot.kosong{border:2px dashed var(--line);cursor:pointer;display:grid;place-content:center;gap:6px;text-align:center;color:var(--muted)}
+.shot.kosong:hover{border-color:var(--mint);color:var(--ink)}
+.shot.kosong b{font:500 2rem var(--display);color:var(--iris);line-height:1}
+.shot.kosong span{position:static;background:none;opacity:1;transform:none;padding:0;color:inherit;text-align:center}
+.hint{color:var(--muted);font-size:.9rem;margin:-8px 0 18px}
+@media (max-width:760px){
+  .galeri{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .shot:nth-child(n){grid-column:auto;grid-row:auto}
+  .shot:nth-child(1){grid-column:span 2}
+}
+dialog#lb{border:0;background:transparent;padding:0;margin:auto;max-width:min(94vw,1100px);width:100%;color:#fff;overflow:visible}
+dialog#lb::backdrop{background:rgba(5,8,20,.88);backdrop-filter:blur(8px)}
+#lb figure{margin:0;text-align:center}
+#lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:18px}
+#lb figcaption{margin-top:14px;font-weight:600}
+#lb button{position:absolute;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,14,32,.6);color:#fff;font-size:1.6rem;cursor:pointer;transform:translateY(-50%)}
+#lb button:hover{background:var(--iris)}
+#lb #lbPrev{left:6px}#lb #lbNext{right:6px}
+#lb #lbTutup{top:-8px;right:6px;transform:none;font-size:1.3rem}
+
+/* Kontak */
+.contact{text-align:center;padding:60px 30px}
+.contact .mail{display:inline-block;font:800 clamp(1.3rem,4.6vw,3rem) var(--display);letter-spacing:-.03em;text-decoration:none;word-break:break-all;margin:6px 0 26px;transition:color .2s}
+.contact .mail:hover{color:var(--iris)}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 0 40px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .l{transform:none;opacity:1}
+  html{scroll-behavior:auto}
+}
+@media print{
+  :root,:root[data-theme]{--bg:#fff;--ink:#000;--muted:#333;--line:#ccc;--surface:#fff}
+  .bg,nav,.progress,.band,.cta,.filters{display:none}
+  .hero{min-height:0;padding:20px;grid-template-columns:1fr 160px}
+  .slot,.shot.kosong{display:none}
+  h1 .l{transform:none;opacity:1}
+  .card{border:1px solid #ccc;break-inside:avoid;backdrop-filter:none}
+  .s5,.s7,.s8,.s4{grid-column:span 12}
+  details>*{display:block}
+  .ring .fg{stroke-dashoffset:var(--off)!important}
+  .stat strong{color:#000;background:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+<div class="progress" id="progress"></div>
+
+<nav aria-label="Navigasi utama">
+  <a href="#tentang" class="keep">Tentang</a>
+  <a href="#pengalaman">Pengalaman</a>
+  <a href="#keahlian">Keahlian</a>
+  <a href="#proyek">Proyek</a>
+  <a href="#galeri">Galeri</a>
+  <a href="#kontak" class="keep">Kontak</a>
+  <span class="sep"></span>
+  <button id="tema" aria-label="Ganti tema terang atau gelap">Tema</button>
+</nav>
+
+<header class="wrap hero">
+  <div class="hero-text">
+  <p class="status" id="status"></p>
+  <h1 id="nama" aria-label=""></h1>
+  <p class="role" id="peran" aria-live="polite"></p>
+  <p class="lead" id="lead"></p>
+  <div class="cta">
+    <a class="btn main" href="#kontak">Hubungi saya</a>
+    <a class="btn" href="#proyek">Lihat proyek</a>
+    <button class="btn" id="cetak" type="button">Unduh PDF</button>
+  </div>
+  </div>
+  <figure class="portrait" id="portrait"></figure>
+</header>
+
+<div class="band" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<main class="wrap">
+  <div class="bento">
+    <section class="card about s7" id="tentang"><h2>Tentang saya</h2><p id="tentangIsi"></p></section>
+    <section class="card s5"><h2>Sekilas angka</h2><div class="stats" id="stats"></div></section>
+
+    <section class="card s8" id="pengalaman"><h2>Pengalaman kerja</h2><div id="kerja"></div></section>
+    <section class="card s4" id="keahlian">
+      <h2>Keahlian utama</h2>
+      <svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#2ee6c5"/></linearGradient></defs></svg>
+      <div class="rings" id="rings"></div>
+    </section>
+
+    <section class="card s12" id="pendidikan"><h2>Pendidikan</h2><div id="sekolah"></div></section>
+    <section class="card s12" id="proyek"><h2>Proyek pilihan</h2><div class="filters" id="filters"></div><div class="projects" id="projects"></div></section>
+
+    <section class="card s12" id="galeri">
+      <h2>Galeri foto</h2>
+      <p class="hint" id="hint"></p>
+      <div class="galeri" id="galeriGrid"></div>
+    </section>
+
+    <section class="card s12 contact" id="kontak">
+      <h2>Mari bekerja sama</h2>
+      <a class="mail" id="mail"></a>
+      <div class="links" id="links"></div>
+    </section>
+  </div>
+</main>
+<input type="file" id="picker" accept="image/*" hidden>
+<dialog id="lb" aria-label="Pratinjau foto">
+  <figure><img id="lbImg" alt=""><figcaption id="lbKet"></figcaption></figure>
+  <button id="lbPrev" type="button" aria-label="Foto sebelumnya">‹</button>
+  <button id="lbNext" type="button" aria-label="Foto berikutnya">›</button>
+  <button id="lbTutup" type="button" aria-label="Tutup">✕</button>
+</dialog>
+<footer>Dibuat dengan HTML, CSS, dan JavaScript · <span id="tahun"></span></footer>
+
+<script>
+/* ====== EDIT DATA DI SINI ====== */
+const CV = {
+  nama: "Nama Anda",
+  status: "Terbuka untuk pekerjaan baru",
+  // Letakkan file foto di folder yang sama dengan halaman ini, lalu tulis namanya di sini.
+  fotoProfil: "",            // contoh: "foto-saya.jpg"
+  galeri: [                  // contoh: { src: "foto1.jpg", ket: "Keterangan foto" }
+    // { src: "foto1.jpg", ket: "Acara komunitas 2024" },
+    // { src: "foto2.jpg", ket: "Presentasi proyek" },
+  ],
+  peran: ["Pengembang Web", "Desainer Antarmuka", "Pemecah Masalah"],
+  lead: "Saya membangun situs dan aplikasi yang cepat, mudah dipakai, dan enak dilihat.",
+  tentang: "Pengembang web dengan pengalaman lebih dari lima tahun. Saya suka mengubah ide yang masih kasar menjadi produk yang benar-benar dipakai orang, dan terbiasa bekerja dalam tim kecil yang bergerak cepat.",
+  email: "email@contoh.com",
+  tautan: [
+    { teks: "LinkedIn", href: "https://linkedin.com/in/namaanda" },
+    { teks: "GitHub", href: "https://github.com/namaanda" },
+    { teks: "WhatsApp", href: "https://wa.me/628120000000" }
+  ],
+  statistik: [
+    { n: 5, s: "+", l: "Tahun pengalaman" },
+    { n: 30, s: "+", l: "Proyek selesai" },
+    { n: 12, s: "", l: "Klien puas" },
+    { n: 3, s: "", l: "Penghargaan" }
+  ],
+  pengalaman: [
+    { judul: "Pengembang Web Senior", tempat: "PT Contoh Digital", waktu: "2023 – sekarang",
+      poin: ["Memimpin pembuatan ulang situs perusahaan; waktu muat turun 40%.", "Membimbing tiga pengembang junior."] },
+    { judul: "Pengembang Web", tempat: "Studio Kreatif Nusantara", waktu: "2020 – 2023",
+      poin: ["Membangun lebih dari 15 situs untuk klien UMKM.", "Menyusun pustaka komponen yang dipakai ulang."] },
+    { judul: "Magang Pengembang", tempat: "CV Teknologi Maju", waktu: "2019 – 2020",
+      poin: ["Membantu pembuatan fitur admin dan perbaikan bug."] }
+  ],
+  pendidikan: [
+    { judul: "S1 Teknik Informatika", tempat: "Universitas Contoh", waktu: "2016 – 2020",
+      poin: ["IPK 3,80 / 4,00", "Skripsi: sistem informasi akademik berbasis web"] },
+    { judul: "SMA Negeri 1 Curup", tempat: "Jurusan IPA", waktu: "2013 – 2016", poin: ["Lulus dengan predikat sangat baik"] }
+  ],
+  keahlian: [
+    { nama: "HTML & CSS", nilai: 95 },
+    { nama: "JavaScript", nilai: 88 },
+    { nama: "React", nilai: 80 },
+    { nama: "UI/UX", nilai: 72 }
+  ],
+  alat: ["HTML", "CSS", "JavaScript", "React", "Node.js", "Figma", "Git", "SQL", "Tailwind", "Next.js"],
+  proyek: [
+    { nama: "Toko Kopi Curup", jenis: "Web", isi: "Toko daring dengan keranjang belanja dan pembayaran.", gambar: "" },
+    { nama: "Catatan Harian", jenis: "Aplikasi", isi: "Aplikasi catatan yang tetap bisa dipakai tanpa internet." },
+    { nama: "Portofolio Fotografer", jenis: "Web", isi: "Galeri foto dengan pemuatan bertahap yang ringan." },
+    { nama: "Pelacak Pengeluaran", jenis: "Aplikasi", isi: "Mencatat pengeluaran dan menampilkan grafik bulanan." }
+  ]
+};
+/* ====== AKHIR DATA ====== */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Nama: huruf muncul berurutan */
+document.title = "Riwayat Hidup – " + CV.nama;
+const h1 = $("#nama");
+h1.setAttribute("aria-label", CV.nama);
+let idx = 0;
+h1.innerHTML = CV.nama.split(" ").map(w =>
+  `<span class="mask w" aria-hidden="true">${[...w].map(c => `<span class="l" style="--i:${idx++}">${esc(c)}</span>`).join("")}</span>`
+).join(" ");
+
+$("#status").textContent = CV.status;
+$("#lead").textContent = CV.lead;
+$("#tentangIsi").textContent = CV.tentang;
+$("#tahun").textContent = new Date().getFullYear();
+$("#mail").textContent = CV.email;
+$("#mail").href = "mailto:" + CV.email;
+$("#links").innerHTML = CV.tautan.map(t => `<a class="btn" href="${esc(t.href)}" target="_blank" rel="noopener">${esc(t.teks)}</a>`).join("");
+
+/* Efek mengetik */
+(function ketik() {
+  const el = $("#peran");
+  if (reduce) { el.textContent = CV.peran[0]; return; }
+  let i = 0, j = 0, hapus = false;
+  (function langkah() {
+    const k = CV.peran[i];
+    el.innerHTML = `<b>${esc(k.slice(0, j))}</b>`;
+    if (!hapus && j === k.length) { hapus = true; return setTimeout(langkah, 1700); }
+    if (hapus && j === 0) { hapus = false; i = (i + 1) % CV.peran.length; }
+    j += hapus ? -1 : 1;
+    setTimeout(langkah, hapus ? 35 : 75);
+  })();
+})();
+
+/* Pita alat */
+const alat = CV.alat.map(a => `<span>${esc(a)}</span>`).join("");
+$("#track").innerHTML = alat + alat;
+
+/* Statistik */
+$("#stats").innerHTML = CV.statistik.map(s =>
+  `<div class="stat"><strong data-n="${s.n}" data-s="${esc(s.s)}">0${esc(s.s)}</strong><span>${esc(s.l)}</span></div>`).join("");
+
+/* Akordeon pengalaman & pendidikan */
+const akordeon = (data, nama) => data.map((d, i) => `
+  <details name="${nama}" ${i === 0 ? "open" : ""}>
+    <summary><h3>${esc(d.judul)}</h3><small>${esc(d.tempat)} · ${esc(d.waktu)}</small></summary>
+    ${d.poin.length ? "<ul>" + d.poin.map(p => `<li>${esc(p)}</li>`).join("") + "</ul>" : ""}
+  </details>`).join("");
+$("#kerja").innerHTML = akordeon(CV.pengalaman, "kerja");
+$("#sekolah").innerHTML = akordeon(CV.pendidikan, "sekolah");
+
+/* Cincin keahlian */
+$("#rings").innerHTML = CV.keahlian.map(k => {
+  const off = Math.round(226 * (1 - k.nilai / 100));
+  return `<div class="ring"><svg viewBox="0 0 80 80" role="img" aria-label="${esc(k.nama)} ${k.nilai} persen">
+    <circle class="bgc" cx="40" cy="40" r="36"/><circle class="fg" cx="40" cy="40" r="36" data-off="${off}" style="--off:${off}"/></svg>
+    <p>${esc(k.nama)}</p><em>${k.nilai}%</em></div>`;
+}).join("");
+
+/* Proyek + filter */
+const jenis = ["Semua", ...new Set(CV.proyek.map(p => p.jenis))];
+$("#filters").innerHTML = jenis.map((j, i) => `<button type="button" aria-pressed="${i === 0}" data-j="${esc(j)}">${esc(j)}</button>`).join("");
+$("#projects").innerHTML = CV.proyek.map(p =>
+  `<article class="project" data-j="${esc(p.jenis)}">${p.gambar ? `<img src="${esc(p.gambar)}" alt="${esc(p.nama)}" loading="lazy">` : ""}<span class="tag">${esc(p.jenis)}</span><h3>${esc(p.nama)}</h3><p>${esc(p.isi)}</p></article>`).join("");
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $$("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $$(".project").forEach(p => p.hidden = b.dataset.j !== "Semua" && p.dataset.j !== b.dataset.j);
+});
+
+/* ===== Foto profil & galeri ===== */
+const picker = $("#picker");
+let target = null;
+const bacaFoto = (file, cb) => {
+  if (!file || !file.type.startsWith("image/")) return;
+  const r = new FileReader();
+  r.onload = () => cb(r.result);
+  r.readAsDataURL(file);
+};
+picker.addEventListener("change", () => { if (target) bacaFoto(picker.files[0], target); picker.value = ""; });
+const pilih = cb => { target = cb; picker.click(); };
+const bolehDrop = el => el.addEventListener("dragover", e => e.preventDefault());
+
+/* Foto profil */
+const portrait = $("#portrait");
+function gambarProfil(src) {
+  portrait.innerHTML = src
+    ? `<img src="${esc(src)}" alt="Foto ${esc(CV.nama)}">`
+    : `<button type="button" class="slot" aria-label="Pilih foto profil"><b>+</b><span>Klik atau seret foto profil ke sini</span></button>`;
+}
+gambarProfil(CV.fotoProfil);
+portrait.addEventListener("click", e => { if (e.target.closest(".slot")) pilih(gambarProfil); });
+bolehDrop(portrait);
+portrait.addEventListener("drop", e => { e.preventDefault(); bacaFoto(e.dataTransfer.files[0], gambarProfil); });
+
+/* Galeri */
+const foto = (CV.galeri.length ? CV.galeri : Array.from({ length: 6 }, (_, i) => ({ src: "", ket: "Foto " + (i + 1) }))).map(f => ({ ...f }));
+const grid = $("#galeriGrid");
+function gambarGaleri() {
+  grid.innerHTML = foto.map((f, i) => f.src
+    ? `<button type="button" class="shot" data-i="${i}" aria-label="Perbesar foto: ${esc(f.ket)}"><img src="${esc(f.src)}" alt="${esc(f.ket)}" loading="lazy"><span>${esc(f.ket)}</span></button>`
+    : `<button type="button" class="shot kosong" data-i="${i}" aria-label="Tambahkan foto: ${esc(f.ket)}"><b>+</b><span>${esc(f.ket)}</span></button>`).join("");
+  $("#hint").textContent = foto.some(f => !f.src)
+    ? "Klik atau seret foto ke kotak kosong untuk melihat pratinjau. Agar permanen, tulis nama file di bagian galeri pada data CV."
+    : "Klik foto untuk memperbesar.";
+}
+gambarGaleri();
+const isiSlot = i => d => { foto[i].src = d; gambarGaleri(); };
+grid.addEventListener("click", e => {
+  const b = e.target.closest(".shot"); if (!b) return;
+  const i = +b.dataset.i;
+  foto[i].src ? buka(i) : pilih(isiSlot(i));
+});
+bolehDrop(grid);
+grid.addEventListener("drop", e => {
+  e.preventDefault();
+  const b = e.target.closest(".shot"); if (!b) return;
+  bacaFoto(e.dataTransfer.files[0], isiSlot(+b.dataset.i));
+});
+
+/* Lightbox */
+const lb = $("#lb");
+let cur = 0;
+function tampil() { const f = foto[cur]; $("#lbImg").src = f.src; $("#lbImg").alt = f.ket; $("#lbKet").textContent = f.ket; }
+function buka(i) { cur = i; tampil(); lb.showModal(); }
+function geser(d) {
+  const ada = foto.map((f, i) => f.src ? i : -1).filter(i => i >= 0);
+  cur = ada[(ada.indexOf(cur) + d + ada.length) % ada.length];
+  tampil();
+}
+$("#lbPrev").onclick = () => geser(-1);
+$("#lbNext").onclick = () => geser(1);
+$("#lbTutup").onclick = () => lb.close();
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => { if (e.key === "ArrowRight") geser(1); if (e.key === "ArrowLeft") geser(-1); });
+
+/* Sorotan mengikuti kursor di setiap kartu */
+$$(".card").forEach(c => c.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  c.style.setProperty("--my", (e.clientY - r.top) + "px");
+}));
+
+/* Animasi saat terlihat: hitung angka & isi cincin */
+function hitung(el) {
+  const n = +el.dataset.n, s = el.dataset.s;
+  if (reduce) { el.textContent = n + s; return; }
+  const t0 = performance.now();
+  (function f(t) {
+    const p = Math.min((t - t0) / 1200, 1);
+    el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))) + s;
+    if (p < 1) requestAnimationFrame(f);
+  })(t0);
+}
+const io = new IntersectionObserver((es, ob) => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  $$("[data-n]", e.target).forEach(hitung);
+  $$(".fg", e.target).forEach(c => c.style.strokeDashoffset = c.dataset.off);
+  ob.unobserve(e.target);
+}), { threshold: .35 });
+io.observe($("#stats")); io.observe($("#rings"));
+
+/* Bilah kemajuan scroll */
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  $("#progress").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+}, { passive: true });
+
+/* Tema */
+const root = document.documentElement;
+let tema = "dark";
+try { tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {}
+root.dataset.theme = tema;
+$("#tema").addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("tema", root.dataset.theme); } catch (e) {}
+});
+
+/* Cetak / simpan PDF */
+$("#cetak").addEventListener("click", () => {
+  $$("[data-n]").forEach(el => el.textContent = el.dataset.n + el.dataset.s);
+  $$("details").forEach(d => d.open = true);
+  print();
+});
+</script>
+</body>
+</html>
